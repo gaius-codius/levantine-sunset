@@ -68,8 +68,9 @@ when those change, `make_terms` in `build-pack.sh` has to follow by hand.
 
 These configs apply only to themes you build yourself. Omarchy ignores terminal
 configs in a theme installed from a git repository, since a terminal config names the
-program it launches, and generates them from `colors.toml` instead; the published
-theme repos therefore don't ship them.
+program it launches, and generates them from `colors.toml` instead. Batroun Noir and
+Beirut Noir still carry theirs, with steps for copying them into a local theme; the
+other repos leave them out.
 
 ## Wallpapers
 
