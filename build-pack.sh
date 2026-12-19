@@ -44,6 +44,7 @@ p_tyre() {
   border="rgba(e06a66ee) rgba(d27fb4ee) 45deg"
   burn="#6E2C46"; glow="#C4545E"; lip="#F0A383"; emberglow="#702A3A"
   icons="Yaru-magenta"
+  b_black="#8B7786"
 }
 # Byblos is the light one. The collection's night ground becomes its ink, and
 # the warm ramp drops in lightness until each colour reads on limestone.
@@ -57,6 +58,7 @@ p_byblos() {
   border="rgba(b5502cee) rgba(2b7b74ee) 45deg"
   burn="#EBCFAE"; glow="#F2BC8A"; lip="#FCEBC8"; emberglow="#E0A878"
   icons="Yaru-sage"
+  b_black="#706873"
 }
 # ------------------------------------------------------------------ depths ---
 # The ground is place-aware: Batroun leans blue (the sea), Beirut leans plum
