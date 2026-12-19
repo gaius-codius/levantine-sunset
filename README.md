@@ -45,6 +45,32 @@ Tyre's grounds are Beirut's turned 32° toward red in Lab, chroma ×1.25, lightn
 so the two cities sit at the same depth and differ only in dye. Byblos is the third
 depth, `day`: a limestone ground with every colour darkened until it holds 3:1 on it.
 
+## Terminals
+
+Omarchy's terminal templates use `muted` as bright black, which is the colour most
+shells and editors draw comments in. Here that is 1.4–1.6:1 on the ground, because
+`muted` is also the border and hover colour and has to stay faint for those. So
+`build-pack.sh` writes each theme its own `ghostty.conf`, `kitty.conf`,
+`alacritty.toml` and `foot.ini`, with a bright black that reads:
+
+| | bright black | on its ground |
+|---|---|---|
+| Batroun / Batroun Noir | `#84798E` | 4.5 / 4.8 |
+| Beirut / Beirut Noir | `#847A8F` | 4.6 / 4.9 |
+| Tyre / Tyre Noir | `#8B7786` | 4.5 / 4.8 |
+| Byblos | `#706873` | 4.5 |
+
+That is `dark_foreground` moved in Lab to 4.5:1 on the soft ground (darkened, for
+Byblos), with hue and chroma held, and the same value at both depths. Bold text uses
+the bright palette, selected text stays in the foreground colour, and the cursor is
+the accent. Everything that isn't a colour is copied from Omarchy's templates, so
+when those change, `make_terms` in `build-pack.sh` has to follow by hand.
+
+These configs apply only to themes you build yourself. Omarchy ignores terminal
+configs in a theme installed from a git repository, since a terminal config names the
+program it launches, and generates them from `colors.toml` instead; the published
+theme repos therefore don't ship them.
+
 ## Wallpapers
 
 Four per theme, generated procedurally from each theme's own hex values — no source
@@ -115,7 +141,7 @@ stock ones included — which is why it isn't in this repo:
     ~/.config/gtk-4.0/gtk.css -> ~/.local/state/omarchy/current/theme/gtk.css
 
 `omarchy-theme-set-templates` globs `~/.config/omarchy/themed/*.tpl`, so adding a
-template makes every theme generate a `gtk.css` alongside its `ghostty.conf`; the
+template makes every theme generate a `gtk.css` alongside its `btop.theme`; the
 symlink points GTK at whichever theme is active. GTK reads its CSS at startup, so
 restart an app to see a change (`nautilus -q`, then reopen). The template is in the
 [collection repo](https://github.com/gaius-codius/levantine-sunset).
