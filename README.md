@@ -48,9 +48,9 @@ depth, `day`: a limestone ground with every colour darkened until it holds 3:1 o
 ## Terminals
 
 Omarchy's terminal templates use `muted` as bright black, which is the colour most
-shells and editors draw comments in. Here that is 1.4–1.6:1 on the ground, because
-`muted` is also the border and hover colour and has to stay faint for those. So
-`build-pack.sh` writes each theme its own `ghostty.conf`, `kitty.conf`,
+shells and editors draw comments in. Here that is 1.4–1.6:1 on the dark grounds and 3:1
+on Byblos, because `muted` is also the border and hover colour and has to stay faint
+for those. So `build-pack.sh` writes each theme its own `ghostty.conf`, `kitty.conf`,
 `alacritty.toml` and `foot.ini`, with a bright black that reads:
 
 | | bright black | on its ground |
@@ -60,8 +60,9 @@ shells and editors draw comments in. Here that is 1.4–1.6:1 on the ground, bec
 | Tyre / Tyre Noir | `#8B7786` | 4.5 / 4.8 |
 | Byblos | `#706873` | 4.5 |
 
-That is `dark_foreground` moved in Lab to 4.5:1 on the soft ground (darkened, for
-Byblos), with hue and chroma held, and the same value at both depths. Bold text uses
+For the dark themes that is `dark_foreground` lifted in Lab to 4.5:1 on the soft ground,
+with hue and chroma held, and the same value at both depths. Byblos has its own value,
+between its `muted` and its `dark_foreground`. Bold text uses
 the bright palette, selected text stays in the foreground colour, and the cursor is
 the accent. Everything that isn't a colour is copied from Omarchy's templates, so
 when those change, `make_terms` in `build-pack.sh` has to follow by hand.

@@ -52,9 +52,9 @@ p_byblos() {
   accent="#B5502C"
   red="#B5452F"; yellow="#966A0E"; orange="#B8601F"; green="#5F7A2C"
   cyan="#2B7B74"; blue="#3F62A6"; magenta="#A0487D"; brown="#7A5034"
-  b_red="#C4573C"; b_yellow="#A87A1A"; b_green="#6C8A34"
-  b_cyan="#358C84"; b_blue="#4D72B8"; b_magenta="#B05A8E"
-  fg="#2A2231"; dark_fg="#827985"; light_fg="#4A4150"; bright_fg="#17121C"
+  b_red="#BE5237"; b_yellow="#9F7208"; b_green="#65822C"
+  b_cyan="#2D857D"; b_blue="#486CB2"; b_magenta="#A95387"
+  fg="#2A2231"; dark_fg="#635A66"; light_fg="#4A4150"; bright_fg="#17121C"
   border="rgba(b5502cee) rgba(2b7b74ee) 45deg"
   burn="#EBCFAE"; glow="#F2BC8A"; lip="#FCEBC8"; emberglow="#E0A878"
   icons="Yaru-sage"
@@ -100,7 +100,7 @@ d_day() {
   mode="light"
   case $PAL in
     byblos)  bg="#EFEBE0"; dbg="#E7E2D6"; dkbg="#DDD7C9"; lbg="#E6E1D4"
-             muted="#ABA38F"; sel="#BBC7BF"; sky1="#8FB4C4"; land="#4F7480"
+             muted="#8E8773"; sel="#BBC7BF"; sky1="#8FB4C4"; land="#4F7480"
              sky2="#B9CDD0"; sky3="#DCD9CB"; shade="#8F7F6C";;
   esac
   _m=${muted#\#}; inactive="rgba(${_m,,}aa)"
@@ -393,11 +393,13 @@ TOML
 
 # ------------------------------------------------------------- terminals ----
 # Omarchy's terminal templates use `muted` for bright black, the colour most
-# shells and editors draw comments in. Here that is 1.4-1.6:1 on the ground --
+# shells and editors draw comments in. Here that is 1.4-1.6:1 on the dark
+# grounds and 3:1 on Byblos --
 # muted is a border and hover colour, and has to stay faint for those. A theme
 # that ships its own config wins over the template, so the four terminals get
 # their own, with a bright black of their own: dark_fg lifted in Lab to 4.5:1
 # on the soft ground (hue and chroma held), and the same value at both depths.
+# Byblos sets its own, also 4.5:1, between its muted and its dark_fg.
 # Everything that isn't a colour is copied from Omarchy's templates.
 make_terms() { # dir
   local d=$1 s=${bg#\#}
